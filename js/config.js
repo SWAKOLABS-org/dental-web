@@ -45,6 +45,7 @@ const CLINIC_CONFIG = {
     email: "info@dentistryclinic.com",
     addressShort: "MG Road, Kochi, Kerala 682016", // Top utility bar
     addressFull: "702 MG Road, Suite 4B, Kochi, Kerala 682016", // Footer
+    mapUrl: "https://maps.google.com/?q=MG+Road,+Kochi,+Kerala+682016", // Google Maps link for floating Map icon
   },
 
   // --------------------------------------------------------------------------

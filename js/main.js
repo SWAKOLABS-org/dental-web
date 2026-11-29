@@ -48,11 +48,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (topPhoneLink) topPhoneLink.href = cfg.contact.phoneHref;
   if (topEmailLink) topEmailLink.href = `mailto:${cfg.contact.email}`;
 
-  // Sync navbar Call buttons with config phoneHref
+  // Sync navbar Call buttons & floating Map icon with config
   ["nav-call-btn", "mobile-call-btn"].forEach((id) => {
     const btn = document.getElementById(id);
     if (btn) btn.href = cfg.contact.phoneHref;
   });
+
+  const floatingMapBtn = document.getElementById("floating-map-btn");
+  if (floatingMapBtn && cfg.contact.mapUrl) {
+    floatingMapBtn.href = cfg.contact.mapUrl;
+  }
 
   setText("footer-address", cfg.contact.addressFull);
   const footerPhone = document.getElementById("footer-phone");
@@ -384,6 +389,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Form submission -> Direct WhatsApp message
   const bookingForm = document.getElementById("whatsapp-booking-form");
+  const bookingDateInput = document.getElementById("booking-date");
+  if (bookingDateInput) {
+    bookingDateInput.min = new Date().toISOString().split("T")[0];
+  }
+
   const formError = document.getElementById("form-error");
   if (bookingForm) {
     bookingForm.addEventListener("submit", (e) => {
@@ -392,13 +402,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const email = document.getElementById("booking-email").value.trim();
       const phone = document.getElementById("booking-phone").value.trim();
       const treatment = document.getElementById("booking-treatment").value;
+      const preferredDate = bookingDateInput ? bookingDateInput.value : "";
       const message = document.getElementById("booking-message").value.trim();
       const terms = document.getElementById("booking-terms").checked;
 
-      if (!name || !phone || !treatment || !terms) {
+      if (!name || !treatment || !terms) {
         if (formError) {
           formError.textContent =
-            "Please fill in your Full Name, Phone, Treatment Type, and accept Terms & Conditions.";
+            "Please enter your Full Name, select a Treatment Type, and accept Terms & Conditions.";
           formError.hidden = false;
         }
         return;
@@ -409,9 +420,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const waText = [
         `*New Dental Appointment Request* (${cfg.brand.name})`,
         `• *Name:* ${name}`,
-        `• *Phone:* ${phone}`,
-        email ? `• *Email:* ${email}` : null,
         `• *Treatment:* ${treatment}`,
+        preferredDate ? `• *Preferred Date:* ${preferredDate}` : null,
+        phone ? `• *Phone:* ${phone}` : null,
+        email ? `• *Email:* ${email}` : null,
         message ? `• *Notes:* ${message}` : null,
       ]
         .filter(Boolean)
@@ -552,6 +564,20 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { passive: true }
   );
+
+  // Hide navbar "Make Appointment" while Hero button is visible; reveal with blur animation on scroll
+  const heroPrimaryBtn = document.getElementById("hero-primary-btn");
+  if (navbar && heroPrimaryBtn) {
+    const heroBtnObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          navbar.classList.toggle("show-nav-cta", !entry.isIntersecting && window.scrollY > 60);
+        });
+      },
+      { threshold: 0, rootMargin: "-78px 0px 0px 0px" }
+    );
+    heroBtnObserver.observe(heroPrimaryBtn);
+  }
 
   if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener("click", () => {
