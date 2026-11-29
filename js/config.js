@@ -80,7 +80,7 @@ const CLINIC_CONFIG = {
     line2Text: "Happy Lives",
     description:
       "Their expertise encompasses a broad spectrum of services, from routine check-ups and cleanings to complex procedures like root canals, extractions, and the fitting of prosthetics.",
-    primaryBtnText: "Find Consultation",
+    primaryBtnText: "Make Appointment",
     secondaryBtnText: "Learn More Us",
     secondaryBtnHref: "#about",
     image: "assets/images/hero-smile.jpg",

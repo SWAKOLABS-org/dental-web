@@ -48,6 +48,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (topPhoneLink) topPhoneLink.href = cfg.contact.phoneHref;
   if (topEmailLink) topEmailLink.href = `mailto:${cfg.contact.email}`;
 
+  // Sync navbar Call buttons with config phoneHref
+  ["nav-call-btn", "mobile-call-btn"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.href = cfg.contact.phoneHref;
+  });
+
   setText("footer-address", cfg.contact.addressFull);
   const footerPhone = document.getElementById("footer-phone");
   const footerEmail = document.getElementById("footer-email");
@@ -142,16 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     servicesGrid.querySelectorAll("[data-book-service]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const chosen = btn.dataset.bookService;
-        const treatmentSelect = document.getElementById("booking-treatment");
-        if (treatmentSelect) {
-          const match = Array.from(treatmentSelect.options).find(
-            (opt) => opt.value.toLowerCase().includes(chosen.toLowerCase())
-          );
-          if (match) treatmentSelect.value = match.value;
-        }
-        document.getElementById("appointment")?.scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => document.getElementById("booking-name")?.focus(), 450);
+        scrollToBookingForm(btn.dataset.bookService);
       });
     });
   }
@@ -324,54 +321,60 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Treatment dropdowns (Hero Quick-Book & Full Consultation Form)
+  // Treatment dropdown (Consultation Form)
   setText("booking-submit-text", cfg.bookingForm.submitBtnText);
   const treatmentSelect = document.getElementById("booking-treatment");
-  const quickTreatmentSelect = document.getElementById("quick-treatment");
 
-  [treatmentSelect, quickTreatmentSelect].forEach((selectEl) => {
-    if (!selectEl) return;
+  if (treatmentSelect) {
     cfg.bookingForm.treatments.forEach((treatment) => {
       const opt = document.createElement("option");
       opt.value = treatment;
       opt.textContent = treatment;
-      selectEl.appendChild(opt);
-    });
-  });
-
-  // Hero Quick-Book Form -> Instant WhatsApp Booking
-  const heroQuickForm = document.getElementById("hero-quick-book");
-  const quickFormError = document.getElementById("quick-form-error");
-  if (heroQuickForm) {
-    heroQuickForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("quick-name").value.trim();
-      const phone = document.getElementById("quick-phone").value.trim();
-      const treatment = document.getElementById("quick-treatment").value;
-
-      if (!name || !phone || !treatment) {
-        if (quickFormError) {
-          quickFormError.textContent =
-            "Please enter your Name, Phone Number, and select a Treatment.";
-          quickFormError.hidden = false;
-        }
-        return;
-      }
-
-      if (quickFormError) quickFormError.hidden = true;
-
-      const waText = [
-        `*Quick Dental Appointment* (${cfg.brand.name})`,
-        `• *Name:* ${name}`,
-        `• *Phone:* ${phone}`,
-        `• *Treatment:* ${treatment}`,
-      ].join("\n");
-
-      window.open(buildWhatsAppUrl(waText), "_blank", "noopener");
+      treatmentSelect.appendChild(opt);
     });
   }
 
-  // Quick WhatsApp buttons
+  // Smooth scroll + highlight animation to the Appointment Booking Form
+  const bookingSection = document.getElementById("appointment");
+  const formCard = bookingSection?.querySelector(".form-card");
+  const bookingNameInput = document.getElementById("booking-name");
+
+  function scrollToBookingForm(preselectedTreatment) {
+    if (preselectedTreatment && treatmentSelect) {
+      const match = Array.from(treatmentSelect.options).find((opt) =>
+        opt.value.toLowerCase().includes(preselectedTreatment.toLowerCase())
+      );
+      if (match) treatmentSelect.value = match.value;
+    }
+
+    if (bookingSection) {
+      bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (formCard) {
+      formCard.classList.add("is-visible");
+      formCard.classList.remove("is-highlighted");
+      void formCard.offsetWidth; // Force reflow so animation replays on repeat clicks
+      setTimeout(() => {
+        formCard.classList.add("is-highlighted");
+      }, 350);
+    }
+
+    if (bookingNameInput) {
+      setTimeout(() => {
+        bookingNameInput.focus({ preventScroll: true });
+      }, 650);
+    }
+  }
+
+  document.querySelectorAll('[data-scroll-booking], a[href="#appointment"]').forEach((trigger) => {
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToBookingForm();
+    });
+  });
+
+  // Quick WhatsApp buttons (Floating WhatsApp FAB)
   document.querySelectorAll("[data-whatsapp-quick]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
