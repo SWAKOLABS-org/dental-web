@@ -420,7 +420,7 @@ a.top-bar__item:hover {
    3. HERO SECTION
    ========================================================================== */
 .hero {
-  padding-block: 48px 72px;
+  padding-block: 76px 96px;
   overflow: hidden;
 }
 
@@ -428,7 +428,7 @@ a.top-bar__item:hover {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 48px;
+  gap: 64px;
 }
 
 .hero__title {
@@ -1577,11 +1577,11 @@ a.top-bar__item:hover {
   }
 
   .hero {
-    padding-block: 24px 44px;
+    padding-block: 42px 64px;
   }
 
   .hero__grid {
-    gap: 28px;
+    gap: 38px;
   }
 
   .hero__title {
