@@ -980,6 +980,7 @@ a.top-bar__item:hover {
   background-color: var(--surface);
   border-radius: var(--radius-lg);
   padding: 36px;
+  scroll-margin-top: 84px;
   border: 2px solid transparent;
   transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
 }
@@ -1076,6 +1077,10 @@ a.top-bar__item:hover {
   color: var(--dark);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+  resize: none;
 }
 
 .form-group input:focus,
@@ -1420,6 +1425,11 @@ a.top-bar__item:hover {
   box-shadow: 0 12px 26px rgba(37, 211, 102, 0.45);
 }
 
+/* Mobile Floating Make Appointment Button */
+.mobile-floating-cta {
+  display: none;
+}
+
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1540,6 +1550,32 @@ a.top-bar__item:hover {
   .booking__grid {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+
+  .form-card {
+    order: -1;
+  }
+
+  .mobile-floating-cta {
+    display: inline-flex;
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 90;
+    padding: 12px 18px;
+    font-size: 0.85rem;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease-out), filter 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+  }
+
+  .mobile-floating-cta.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+    pointer-events: auto;
   }
 
   .services-grid {

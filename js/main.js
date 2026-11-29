@@ -352,8 +352,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (match) treatmentSelect.value = match.value;
     }
 
-    if (bookingSection) {
-      bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    const scrollTarget = formCard || bookingSection;
+    if (scrollTarget) {
+      const targetTop = scrollTarget.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
     }
 
     if (formCard) {
@@ -565,13 +567,18 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
-  // Hide navbar "Make Appointment" while Hero button is visible; reveal with blur animation on scroll
+  // Hide navbar "Make Appointment" & "Call Now" while Hero button is visible; reveal with blur animation on scroll
   const heroPrimaryBtn = document.getElementById("hero-primary-btn");
+  const mobileFloatingCta = document.getElementById("mobile-floating-cta");
   if (navbar && heroPrimaryBtn) {
     const heroBtnObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          navbar.classList.toggle("show-nav-cta", !entry.isIntersecting && window.scrollY > 60);
+          const shouldShow = !entry.isIntersecting && window.scrollY > 60;
+          navbar.classList.toggle("show-nav-cta", shouldShow);
+          if (mobileFloatingCta) {
+            mobileFloatingCta.classList.toggle("is-visible", shouldShow);
+          }
         });
       },
       { threshold: 0, rootMargin: "-78px 0px 0px 0px" }
