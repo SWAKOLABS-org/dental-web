@@ -40,6 +40,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 section[id] {
@@ -51,7 +52,7 @@ body {
   color: var(--text);
   background-color: var(--bg);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -166,6 +167,21 @@ ul {
 .btn-outline:hover {
   border-color: var(--dark);
   transform: translateY(-2px);
+}
+
+.btn-call {
+  background-color: var(--dark);
+  color: #ffffff;
+  border: 1.5px solid var(--dark);
+  box-shadow: 0 8px 20px rgba(13, 27, 42, 0.18);
+}
+
+.btn-call:hover {
+  background-color: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(13, 27, 42, 0.25);
 }
 
 /* ==========================================================================
@@ -303,33 +319,37 @@ a.top-bar__item:hover {
   gap: 12px;
 }
 
-@media (min-width: 993px) {
-  #nav-cta-btn {
-    opacity: 0;
-    filter: blur(10px);
-    transform: translateY(-4px) scale(0.92);
-    pointer-events: none;
-    max-width: 0;
-    padding-inline: 0;
-    margin-left: -12px;
-    overflow: hidden;
-    transition: opacity 0.45s var(--ease-out),
-      filter 0.45s var(--ease-out),
-      transform 0.45s var(--ease-out),
-      max-width 0.45s var(--ease-out),
-      padding 0.45s var(--ease-out),
-      margin 0.45s var(--ease-out);
-  }
+/* Hide navbar Call Now & Make Appointment at top; reveal with blur animation on scroll */
+#nav-call-btn,
+#nav-cta-btn {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(-4px) scale(0.92);
+  pointer-events: none;
+  max-width: 0;
+  padding-inline: 0;
+  margin-left: -12px;
+  border-width: 0;
+  overflow: hidden;
+  transition: opacity 0.45s var(--ease-out),
+    filter 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out),
+    max-width 0.45s var(--ease-out),
+    padding 0.45s var(--ease-out),
+    margin 0.45s var(--ease-out),
+    border-width 0.45s var(--ease-out);
+}
 
-  .navbar.show-nav-cta #nav-cta-btn {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-    max-width: 240px;
-    padding-inline: 24px;
-    margin-left: 0;
-  }
+.navbar.show-nav-cta #nav-call-btn,
+.navbar.show-nav-cta #nav-cta-btn {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  max-width: 240px;
+  padding-inline: 22px;
+  margin-left: 0;
+  border-width: 1.5px;
 }
 
 .icon-btn {
@@ -1492,6 +1512,19 @@ a.top-bar__item:hover {
     align-items: flex-start;
   }
 
+  .navbar__inner {
+    height: 60px;
+  }
+
+  .brand-logo__mark {
+    width: 32px;
+    height: 26px;
+  }
+
+  .brand-logo__text {
+    font-size: 1.18rem;
+  }
+
   .nav-links,
   .navbar__actions .icon-btn,
   .navbar__actions .btn-primary {
@@ -1536,6 +1569,77 @@ a.top-bar__item:hover {
 @media (max-width: 640px) {
   .top-bar {
     display: none;
+  }
+
+  .navbar.show-nav-cta #nav-call-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    padding-block: 24px 44px;
+  }
+
+  .hero__grid {
+    gap: 28px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.1rem, 9vw, 2.65rem);
+    margin-bottom: 16px;
+  }
+
+  .inline-badge {
+    width: 40px;
+    height: 40px;
+  }
+
+  .inline-badge svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .hero__desc {
+    font-size: 0.94rem;
+    margin-bottom: 24px;
+  }
+
+  .hero__actions .btn {
+    padding: 11px 18px;
+    font-size: 0.86rem;
+  }
+
+  .hero__smile-badge {
+    width: 60px;
+    height: 60px;
+    top: 14px;
+    right: 14px;
+  }
+
+  .hero__smile-badge svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .about-section,
+  .booking-section {
+    padding-block: 44px;
+  }
+
+  .about__grid {
+    gap: 32px;
+    margin-bottom: 44px;
+  }
+
+  .floating-dock {
+    right: 14px;
+    bottom: 14px;
+    gap: 8px;
+  }
+
+  .fab-icon {
+    width: 44px;
+    height: 44px;
   }
 
   .surface-box,

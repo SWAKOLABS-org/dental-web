@@ -48,8 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (topPhoneLink) topPhoneLink.href = cfg.contact.phoneHref;
   if (topEmailLink) topEmailLink.href = `mailto:${cfg.contact.email}`;
 
-  // Sync navbar Call buttons & floating Map icon with config
-  ["nav-call-btn", "mobile-call-btn"].forEach((id) => {
+  // Sync Call buttons & floating Map icon with config
+  ["nav-call-btn", "hero-call-btn", "mobile-call-btn"].forEach((id) => {
     const btn = document.getElementById(id);
     if (btn) btn.href = cfg.contact.phoneHref;
   });
