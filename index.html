@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Modern, gentle dental care clinic. Book your dental consultation directly via WhatsApp."
+    />
+    <title id="page-title">Dentistry — Gentle Dental Care &amp; Modern Clinic</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans for crisp geometric medical typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Config & Main Script (deferred for fast first paint) -->
+    <script src="js/config.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- =====================================================================
+         1. TOP UTILITY BAR
+         ===================================================================== -->
+    <div class="top-bar">
+      <div class="container top-bar__inner">
+        <div class="top-bar__contacts">
+          <a href="tel:+918606411892" class="top-bar__item" id="top-phone-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span id="top-phone-text">+91 86064 11892</span>
+          </a>
+          <a href="mailto:info@dentistryclinic.com" class="top-bar__item" id="top-email-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span id="top-email-text">info@dentistryclinic.com</span>
+          </a>
+          <span class="top-bar__item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span id="top-address-text">MG Road, Kochi, Kerala 682016</span>
+          </span>
+        </div>
+
+        <div class="top-bar__socials">
+          <span class="top-bar__social-label">Follow Us On:</span>
+          <a id="social-facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a id="social-twitter" href="#" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="social-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a id="social-instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a id="social-linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         2. MAIN NAVIGATION HEADER
+         ===================================================================== -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <a href="#home" class="brand-logo" aria-label="Clinic Home">
+          <svg class="brand-logo__mark" width="38" height="32" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+            <path d="M8 10C10 3 18 2 22 6C26 2 34 3 36 10C38 17 33 27 29 33C27 35 24 34 23 28C22.5 25 21.5 25 21 28C20 34 17 35 15 33C11 27 6 17 8 10Z" stroke="#00B4EC" stroke-width="2.4" fill="rgba(0,180,236,0.08)"/>
+            <path d="M4 22C12 28 32 28 40 20" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-logo__text" id="nav-brand-name">Dentistry</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+          <!-- Populated dynamically from config.js -->
+        </nav>
+
+        <div class="navbar__actions">
+          <button type="button" class="icon-btn" id="search-jump-btn" aria-label="Jump to services">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </button>
+
+          <a href="#appointment" class="btn btn-primary" id="nav-cta-btn" data-whatsapp-quick>
+            <span id="nav-cta-text">Make Appointment</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+              <line x1="16" x2="16" y1="2" y2="6"/>
+              <line x1="8" x2="8" y1="2" y2="6"/>
+              <line x1="3" x2="21" y1="10" y2="10"/>
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="mobile-toggle"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <nav class="mobile-drawer__links" id="mobile-nav-links"></nav>
+        <a href="#appointment" class="btn btn-primary mobile-drawer__cta" data-whatsapp-quick>
+          <span>Make Appointment</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================================================================
+           3. HERO SECTION
+           =================================================================== -->
+      <section class="hero" id="home">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <h1 class="hero__title">
+              <span class="hero__line reveal-text" style="--delay: 0.05s">
+                <span id="hero-line-1">Nice Smiles</span>
+                <span class="inline-badge inline-badge--dark" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 3C4.5 3 3 5.2 3 8c0 3.2 1.6 6.8 3 10.2.8 2 2.2 2.8 3.1 2.8 1 0 1.5-1.2 1.9-3 .3-1.2.6-2 1-2s.7.8 1 2c.4 1.8.9 3 1.9 3 .9 0 2.3-.8 3.1-2.8C19.4 14.8 21 11.2 21 8c0-2.8-1.5-5-4-5-1.7 0-3 .9-4 2.1C12 3.9 10.7 3 7 3Z"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="hero__line reveal-text" style="--delay: 0.18s">
+                <span class="inline-badge inline-badge--lime" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="rgba(255,255,255,0.2)"/>
+                    <path d="M7 11h2l1.5-2.5L12.5 13l1.5-2h3"/>
+                  </svg>
+                </span>
+                <span id="hero-line-2">Happy Lives</span>
+              </span>
+            </h1>
+
+            <p class="hero__desc reveal-up" style="--delay: 0.28s" id="hero-desc">
+              Their expertise encompasses a broad spectrum of services, from routine check-ups and cleanings to complex procedures like root canals, extractions, and the fitting of prosthetics.
+            </p>
+
+            <div class="hero__actions reveal-up" style="--delay: 0.38s">
+              <a href="#appointment" class="btn btn-primary" id="hero-primary-btn">
+                <span id="hero-primary-text">Find Consultation</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </a>
+              <a href="#about" class="btn btn-outline" id="hero-secondary-btn">
+                <span id="hero-secondary-text">Learn More Us</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="m12 16 4-4-4-4"/>
+                  <path d="M8 12h8"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Instant Above-the-Fold Quick WhatsApp Booking -->
+            <form class="hero-quick-book reveal-up" id="hero-quick-book" style="--delay: 0.45s" novalidate>
+              <div class="hero-quick-book__header">
+                <span class="hero-quick-book__dot" aria-hidden="true"></span>
+                <span>Instant Appointment • Direct WhatsApp Booking</span>
+              </div>
+              <div class="hero-quick-book__fields">
+                <input
+                  type="text"
+                  id="quick-name"
+                  placeholder="Your Name *"
+                  aria-label="Your Name"
+                  required
+                />
+                <input
+                  type="tel"
+                  id="quick-phone"
+                  placeholder="Phone Number *"
+                  aria-label="Phone Number"
+                  required
+                />
+                <select id="quick-treatment" aria-label="Select Treatment" required>
+                  <option value="" disabled selected>Treatment *</option>
+                </select>
+                <button type="submit" class="btn btn-primary hero-quick-book__btn">
+                  <span>Book Now</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="form-error" id="quick-form-error" role="alert" hidden></p>
+            </form>
+          </div>
+
+          <div class="hero__visual reveal-scale" style="--delay: 0.15s">
+            <!-- Subtle background line art -->
+            <svg class="hero__bg-loops" viewBox="0 0 480 420" fill="none" aria-hidden="true">
+              <circle cx="165" cy="240" r="115" fill="#BCE9F9" opacity="0.65"/>
+              <path d="M60 120C140 40 340 40 420 150C470 220 430 340 320 370" stroke="#E2EFF5" stroke-width="2"/>
+              <path d="M35 280C85 370 250 410 380 330" stroke="#E2EFF5" stroke-width="1.5"/>
+            </svg>
+
+            <!-- Organic blob-masked portrait -->
+            <div class="hero__blob-mask">
+              <img
+                id="hero-img"
+                src="assets/images/hero-smile.jpg"
+                alt="Smiling dental patient showing bright healthy teeth"
+                fetchpriority="high"
+                width="480"
+                height="440"
+              />
+            </div>
+
+            <!-- Floating lime smiley badge -->
+            <div class="hero__smile-badge" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle cx="14" cy="16" r="2.6" fill="#FFFFFF"/>
+                <circle cx="26" cy="16" r="2.6" fill="#FFFFFF"/>
+                <path d="M12 24C14.5 29 25.5 29 28 24" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. SERVICES SECTION ("What Service We Offer")
+           =================================================================== -->
+      <section class="services-section" id="services">
+        <div class="container">
+          <div class="surface-box services-box">
+            <div class="section-header reveal-up">
+              <span class="eyebrow" id="services-eyebrow">OUR SERVICES</span>
+              <h2 class="section-title" id="services-heading">What Service We Offer</h2>
+            </div>
+
+            <div class="services-grid" id="services-grid">
+              <!-- Populated dynamically from config.js -->
+            </div>
+
+            <div class="section-footer reveal-up">
+              <a href="#appointment" class="btn btn-primary" id="services-cta-btn">
+                <span id="services-cta-text">Explore More Services</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="m12 16 4-4-4-4"/>
+                  <path d="M8 12h8"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. ABOUT US & STATS SECTION
+           =================================================================== -->
+      <section class="about-section" id="about">
+        <div class="container">
+          <div class="about__grid">
+            <div class="about__visual reveal-left">
+              <svg class="about__bg-loops" viewBox="0 0 420 400" fill="none" aria-hidden="true">
+                <path d="M30 280C20 350 110 390 190 350C250 320 200 240 130 260C60 280 80 370 170 385" stroke="#DDF1FA" stroke-width="1.8"/>
+              </svg>
+              <div class="about__blob-mask">
+                <img
+                  id="about-img"
+                  src="assets/images/about-dentists.jpg"
+                  alt="Gentle dentists wearing surgical masks and caps"
+                  loading="lazy"
+                  width="460"
+                  height="420"
+                />
+              </div>
+            </div>
+
+            <div class="about__content reveal-right">
+              <span class="eyebrow" id="about-eyebrow">ABOUT US</span>
+              <h2 class="section-title section-title--left" id="about-heading">
+                Difference of Gentle<br />Dental Care
+              </h2>
+
+              <div class="mission-list" id="about-tabs">
+                <!-- Populated dynamically from config.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Circular Progress-Ring Stats -->
+          <div class="stats-grid" id="stats-grid">
+            <!-- Populated dynamically from config.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6. IMAGE GALLERY SECTION ("Some Recent Shots")
+           =================================================================== -->
+      <section class="gallery-section" id="gallery">
+        <div class="container">
+          <div class="section-header reveal-up">
+            <span class="eyebrow" id="gallery-eyebrow">IMAGE GALLERY</span>
+            <h2 class="section-title" id="gallery-heading">Some Recent Shots</h2>
+          </div>
+
+          <div class="bento-gallery" id="bento-gallery">
+            <!-- Populated dynamically from config.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           7. FAQ & WHATSAPP CONSULTATION BOOKING SECTION
+           =================================================================== -->
+      <section class="booking-section" id="appointment">
+        <div class="container booking__grid">
+          <!-- Left: FAQ Accordion -->
+          <div class="faq-col reveal-left">
+            <span class="eyebrow" id="faq-eyebrow">FAQ QUESTIONS</span>
+            <h2 class="section-title section-title--left" id="faq-heading">
+              General Question<br />and Answer
+            </h2>
+
+            <div class="faq-list" id="faq-list">
+              <!-- Populated dynamically from config.js -->
+            </div>
+          </div>
+
+          <!-- Right: WhatsApp Consultation Form -->
+          <div class="form-card reveal-right">
+            <form id="whatsapp-booking-form" class="booking-form" novalidate>
+              <div class="form-group">
+                <label for="booking-name">Full Name <span>*</span></label>
+                <input
+                  type="text"
+                  id="booking-name"
+                  name="name"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="booking-email">Email <span>*</span></label>
+                  <input
+                    type="email"
+                    id="booking-email"
+                    name="email"
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="booking-phone">Phone <span>*</span></label>
+                  <input
+                    type="tel"
+                    id="booking-phone"
+                    name="phone"
+                    placeholder="+91 98765 43210"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-treatment">Treatment Type <span>*</span></label>
+                <select id="booking-treatment" name="treatment" required>
+                  <option value="" disabled selected>Selected</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-message">Message <span>*</span></label>
+                <textarea
+                  id="booking-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Preferred date, time, or any dental concern..."
+                ></textarea>
+              </div>
+
+              <label class="form-check">
+                <input type="checkbox" id="booking-terms" checked required />
+                <span>I have read &amp; accepted Terms &amp; Conditions.</span>
+              </label>
+
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-submit" id="booking-submit-btn">
+                <span id="booking-submit-text">Book via WhatsApp</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           8. TESTIMONIALS SECTION ("What Our Patient's Says")
+           =================================================================== -->
+      <section class="testimonials-section" id="testimonials">
+        <div class="container">
+          <div class="surface-box testimonials-box reveal-up">
+            <div class="section-header">
+              <span class="eyebrow" id="testimonials-eyebrow">PATIENT'S FEEDBACK</span>
+              <h2 class="section-title" id="testimonials-heading">What Our Patient's Says</h2>
+            </div>
+
+            <div class="testimonial-slider">
+              <button
+                type="button"
+                class="slider-btn slider-btn--prev"
+                id="testimonial-prev"
+                aria-label="Previous testimonial"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+
+              <div class="testimonial-card" id="testimonial-card">
+                <!-- Populated dynamically from config.js -->
+              </div>
+
+              <button
+                type="button"
+                class="slider-btn slider-btn--next"
+                id="testimonial-next"
+                aria-label="Next testimonial"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           9. BLOG & ARTICLES SECTION
+           =================================================================== -->
+      <section class="blog-section" id="blog">
+        <div class="container">
+          <div class="section-header reveal-up">
+            <span class="eyebrow" id="blog-eyebrow">BLOG &amp; NEWS</span>
+            <h2 class="section-title" id="blog-heading">Latest Blog &amp; Articles</h2>
+          </div>
+
+          <div class="blog-grid" id="blog-grid">
+            <!-- Populated dynamically from config.js -->
+          </div>
+
+          <div class="section-footer reveal-up">
+            <a href="#appointment" class="btn btn-primary" id="blog-cta-btn">
+              <span id="blog-cta-text">Read More Blogs</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m12 16 4-4-4-4"/>
+                <path d="M8 12h8"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         10. PARTNER LOGOS & FOOTER
+         ===================================================================== -->
+    <footer class="footer-wrapper">
+      <div class="container">
+        <!-- Partner Logos Grid -->
+        <div class="partners-grid reveal-up" id="partners-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <!-- 4-Column Footer -->
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="brand-logo">
+              <svg class="brand-logo__mark" width="34" height="28" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+                <path d="M8 10C10 3 18 2 22 6C26 2 34 3 36 10C38 17 33 27 29 33C27 35 24 34 23 28C22.5 25 21.5 25 21 28C20 34 17 35 15 33C11 27 6 17 8 10Z" stroke="#00B4EC" stroke-width="2.4" fill="rgba(0,180,236,0.08)"/>
+                <path d="M4 22C12 28 32 28 40 20" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="brand-logo__text" id="footer-brand-name">Dentistry</span>
+            </a>
+            <p class="footer-brand__tagline" id="footer-tagline"></p>
+            <ul class="footer-contact-list">
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="footer-address"></span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a id="footer-phone" href="tel:+918606411892"></a>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <a id="footer-email" href="mailto:info@dentistryclinic.com"></a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 id="footer-pages-title">Pages</h3>
+            <ul id="footer-pages-list"></ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 id="footer-dentists-title">Our Dentist</h3>
+            <ul id="footer-dentists-list"></ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 id="footer-schedule-title">Time Schedule</h3>
+            <ul id="footer-schedule-list"></ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p id="footer-copyright">© 2026 Dentistry. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Quick WhatsApp Booking Button -->
+    <a
+      href="#"
+      class="whatsapp-fab"
+      data-whatsapp-quick
+      aria-label="Book Dental Appointment on WhatsApp"
+      title="Book on WhatsApp"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.95.56 3.77 1.53 5.31L2.1 22l4.84-1.39A10 10 0 0 0 12.03 22c5.52 0 10-4.48 10-10S17.55 2 12.03 2Zm5.8 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.14.1-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.08.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/>
+      </svg>
+      <span>WhatsApp Book</span>
+    </a>
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <img src="" alt="" id="lightbox-img" />
+    </div>
+  </body>
+</html>
